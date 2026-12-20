@@ -1,210 +1,95 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, viewport-fit=cover"
-  >
-
-  <meta name="theme-color" content="#75eee8">
-
-  <title>Cannon Balloon Shooter</title>
-
-  <link rel="stylesheet" href="./style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#8bd985">
+  <title>Cannon Shooter</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
-  <main
-    class="game-shell"
-    aria-label="Cannon Balloon Shooter game"
-  >
-
-    <canvas
-      id="gameCanvas"
-      aria-label="Game area. Drag the gold aiming marker and release to fire."
-    ></canvas>
-
-    <!-- START SCREEN -->
-    <section
-      id="startOverlay"
-      class="start-overlay"
-      aria-labelledby="startTitle"
-    >
-      <div class="start-panel">
-
-        <p class="start-kicker">
-          BALLOON DEFENCE
-        </p>
-
-        <h1 id="startTitle">
-          Cannon Balloon Shooter
-        </h1>
-
-        <p class="start-description">
-          Get ready for a colourful cannon adventure!
-        </p>
-
-        <!-- PART 3: GAME INSTRUCTIONS -->
-        <div class="start-instructions">
-
-          <div class="instruction-card">
-            <div class="instruction-icon" aria-hidden="true">
-              🎯
-            </div>
-
-            <div class="instruction-content">
-              <h2>AIM</h2>
-
-              <p>
-                Hold the left mouse button and drag
-                the gold marker to adjust your trajectory.
-              </p>
-            </div>
-          </div>
-
-          <div class="instruction-card">
-            <div class="instruction-icon" aria-hidden="true">
-              💥
-            </div>
-
-            <div class="instruction-content">
-              <h2>FIRE</h2>
-
-              <p>
-                Release the mouse button to launch
-                your cannonball along the dotted path.
-              </p>
-            </div>
-          </div>
-
-          <div class="instruction-card">
-            <div class="instruction-icon" aria-hidden="true">
-              ☝️
-            </div>
-
-            <div class="instruction-content">
-              <h2>TOUCH CONTROLS</h2>
-
-              <p>
-                On touchscreen devices, drag the gold
-                marker with your finger and release to fire.
-              </p>
-            </div>
-          </div>
-
+  <main id="app">
+    <!-- SCREEN 1: MAIN MENU -->
+    <section id="menu-screen" class="screen active">
+      <div class="menu-content">
+        <h1>Cannon Shooter</h1>
+        <button id="menu-start" class="start-button">START</button>
+        <div class="menu-scores">
+          <p>Your Score: <span id="menu-last-score">00</span></p>
+          <p>Your High Score: <span id="menu-high-score">00</span></p>
         </div>
-
-        <!-- GAME OBJECTIVE -->
-        <div class="objective-panel">
-
-          <h2>YOUR MISSION</h2>
-
-          <p>
-            Destroy the rising balloons before they
-            reach the spikes!
-          </p>
-
-          <div class="objective-rules">
-            <span class="rule-positive">
-              ✦ Balloon hit = +1 point
-            </span>
-
-            <span class="rule-negative">
-              ✦ Balloon escapes = -1 heart
-            </span>
-          </div>
-
-        </div>
-
-        <!-- START BUTTON -->
-        <button
-          id="startButton"
-          class="start-button"
-          type="button"
-        >
-          Start Game
-        </button>
-
-        <p class="start-caption">
-          Good luck, defender!
-        </p>
-
       </div>
     </section>
 
-    <!-- SOUND CONTROL -->
-    <div class="top-controls">
-
-      <button
-        id="muteButton"
-        class="icon-button"
-        type="button"
-        aria-label="Mute sound"
-        title="Mute sound"
-      >
-        <span class="speaker-icon" aria-hidden="true">♪</span>
-        <span id="muteLabel">Sound on</span>
-      </button>
-
-    </div>
-
-    <!-- AIMING INSTRUCTIONS -->
-    <div class="aim-hint" id="aimHint">
-      Drag the gold marker to aim · release to fire
-    </div>
-
-    <!-- GAME OVER SCREEN -->
-    <section
-      id="gameOverOverlay"
-      class="overlay is-hidden"
-      aria-labelledby="gameOverTitle"
-      aria-live="assertive"
-    >
-
-      <div class="game-over-panel">
-
-        <div class="panel-kicker">
-          BALLOON DEFENCE
+    <!-- SCREEN 2: SETTINGS -->
+    <section id="settings-screen" class="screen">
+      <div class="settings-layout">
+        <div class="setting-column hardness-column">
+          <h2>-:Select Hardness:-</h2>
+          <button class="choice-button hard-choice" data-difficulty="hard">OG Final Boss 💀</button>
+          <button class="choice-button medium-choice" data-difficulty="medium">Fine Shiii👍</button>
+          <button class="choice-button easy-choice" data-difficulty="easy">Easy af 🥀</button>
         </div>
-
-        <h1 id="gameOverTitle">
-          Game Over!
-        </h1>
-
-        <p class="panel-subtitle">
-          The balloons got past the cannon.
-        </p>
-
-        <div class="results-row">
-
-          <div class="result-tile">
-            <span>FINAL SCORE</span>
-            <strong id="finalScore">00</strong>
-          </div>
-
-          <div class="result-tile">
-            <span>HIGH SCORE</span>
-            <strong id="finalHighScore">00</strong>
-          </div>
-
+        <div class="setting-column frequency-column">
+          <h2>-:Select Frequency:-</h2>
+          <button class="choice-button frequency-three" data-frequency="3">3 Apple at a Time</button>
+          <button class="choice-button frequency-two" data-frequency="2">2 Apple at a Time</button>
+          <button class="choice-button frequency-one" data-frequency="1">1 Apple at a Time</button>
         </div>
-
-        <button
-          id="restartButton"
-          class="restart-button"
-          type="button"
-        >
-          Play Again
-          <span aria-hidden="true">↻</span>
-        </button>
-
+        <button id="settings-play" class="crack-button">Crack the<br>APPLEEE!!!</button>
+        <p id="settings-error" class="settings-error" role="alert" aria-live="polite"></p>
       </div>
-
     </section>
 
+    <!-- SCREEN 3: GAMEPLAY -->
+    <section id="game-screen" class="screen game-screen">
+      <canvas id="game-canvas" width="1000" height="600" aria-label="Cannon Shooter gameplay"></canvas>
+      <div class="game-help">Blue ring: yours; purple ring: Newton. Hold left-click to aim, release to fire (touch works).</div>
+    </section>
+
+    <!-- SCREEN 4: GAME OVER (three outcomes share this screen) -->
+    <section id="gameover-screen" class="screen gameover-screen">
+      <div id="player-ending" class="ending-panel player-ending">
+        <h2 id="player-ending-heading">You took revenge on Newton to expand<br>your syllabus 🔥</h2>
+        <div class="win-speech">✨Newton Impressed✨</div>
+        <div class="win-score-card">
+          <p>Your Score: <strong id="win-player-score">00</strong></p>
+          <p>His Score: <strong id="win-newton-score">00</strong></p>
+          <p>Your High Score: <strong id="win-high-score">00</strong></p>
+        </div>
+        <img class="newton-win-image" src="assets/newton-win.png" alt="The Newton caricature from the supplied reference image">
+        <button id="play-again-win" class="play-again-button">Cook this Guy again!!!</button>
+      </div>
+
+      <div id="newton-ending" class="ending-panel newton-ending">
+        <div class="newton-art">
+          <div class="lose-scoreboard" aria-label="Match scores">
+            <p><strong id="lose-player-score">00</strong></p>
+            <p><strong id="lose-newton-score">00</strong></p>
+            <p><strong id="lose-high-score">00</strong></p>
+          </div>
+          <div class="lose-speech" aria-live="polite"><span id="lose-joke">IntegraSON 😭🥀</span></div>
+          <button id="nose-restart" class="nose-hotspot" aria-label="Pinch Newton's nose to return to settings" title="Pinch my nose to play again"></button>
+        </div>
+      </div>
+
+      <div id="draw-ending" class="ending-panel player-ending draw-ending">
+        <h2>A Newtonian Draw!<br>An apple a day keeps the doctor away</h2>
+        <div class="win-speech">Hoo~Lee~Sheet🥀</div>
+        <div class="win-score-card">
+          <p>Your Score: <strong id="draw-player-score">00</strong></p>
+          <p>His Score: <strong id="draw-newton-score">00</strong></p>
+          <p>Your High Score: <strong id="draw-high-score">00</strong></p>
+        </div>
+        <img class="newton-win-image" src="assets/newton-win.png" alt="The Newton caricature from the supplied reference image">
+        <button id="play-again-draw" class="play-again-button">Let's crack the apple again together🌚😋</button>
+      </div>
+    </section>
   </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
+
 
   <script type="module" src="./js/main.js"></script>
 </body>
